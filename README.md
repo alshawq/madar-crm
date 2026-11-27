@@ -1,75 +1,157 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# MADAR CRM
 
-Currently, two official plugins are available:
+**Customer Relationship Management System**  
+**Full-Stack Web Application | React · TypeScript · Node.js · Express.js · PostgreSQL**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+MADAR CRM is a customer relationship management application designed to help organize customer records, monitor deals, coordinate employees, and manage daily tasks in one place.
 
-## React Compiler
+The project brings together a React/TypeScript frontend, a Node.js/Express backend, and PostgreSQL-backed workflows. It was developed as a hands-on full-stack software project.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- **Customer Management:** Organize customer records and search or filter them.
+- **Deal Tracking:** Manage sales opportunities and their associated information.
+- **Task Management:** Create and manage tasks for daily operations.
+- **Employee Management:** Maintain employee records and related workflows.
+- **Business Settings:** Manage company-related settings.
+- **Data Backup:** Export and import application data using JSON backup files in the settings interface.
+- **Responsive Interface:** Access application screens through a structured web dashboard.
+- **API Integration:** Connect frontend workflows to backend endpoints and PostgreSQL data.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, TypeScript, HTML, CSS |
+| Backend | Node.js, Express.js, REST APIs |
+| Database | PostgreSQL |
+| Development Tools | Git, GitHub, npm |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## System Architecture
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+React + TypeScript
+        |
+        v
+    REST APIs
+        |
+        v
+Node.js + Express.js
+        |
+        v
+    PostgreSQL
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Some frontend settings and backup workflows also use browser-local storage. The API and database layers support server-backed workflows.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Installation & Local Setup
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Requirements
 
+- Node.js and npm
+- PostgreSQL
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/alshawq/madar-crm.git
+cd madar-crm
 ```
+
+### 2. Install Dependencies
+
+Install frontend dependencies:
+
+```bash
+npm install
+```
+
+Install backend dependencies:
+
+```bash
+cd server
+npm install
+```
+
+### 3. Configure PostgreSQL
+
+Create a PostgreSQL database named `madar_crm` and initialize the required tables.
+
+Configure the backend environment variables:
+
+```dotenv
+PORT=3001
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=madar_crm
+DB_USER=postgres
+DB_PASSWORD=YOUR_LOCAL_DATABASE_PASSWORD
+```
+
+> Never commit real passwords or `.env` files to GitHub.
+
+### 4. Start the Backend
+
+From the `server` directory:
+
+```bash
+npx tsx watch src/index.ts
+```
+
+The backend uses port `3001` in the local configuration.
+
+### 5. Start the Frontend
+
+Open a second terminal and return to the project root:
+
+```bash
+cd ..
+```
+
+Check available scripts:
+
+```bash
+npm run
+```
+
+Use the development script defined in the project's `package.json`.
+
+To build the frontend:
+
+```bash
+npm run build
+```
+
+## Screenshots
+
+Application screenshots can be added for:
+
+- Dashboard
+- Customer Management
+- Deals Management
+- Tasks Management
+- Employee Management
+
+## Project Status
+
+**Completed**
+
+The project source code is available in this repository. Running it on a new machine requires local dependency, database, and environment configuration.
+
+## Developer
+
+**Omar Allozi**  
+Full-Stack Developer  
+Amman, Jordan
+
+**GitHub:**  
+https://github.com/alshawq
+
+**LinkedIn:**  
+https://www.linkedin.com/in/omar-allozi-612b69451
+
+---
+
+**Built by Omar Allozi**
